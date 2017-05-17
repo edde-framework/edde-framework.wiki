@@ -309,25 +309,24 @@ Rules are based on idea that there are Object and Array as a different types.
         "packet": {
                 "version": "1.1",
                 "id": "some-guid-of-this-packet-even-this-text-could-be-used!",
-                "elements": [
-                        {
-                                "name": "request",
-                                "id": "aa-bb-cc",
-                                "request": "//some.namespace/execute-this",
-                                "foo": "bar",
-                                "name-of-node": {}
-                        },
-                        {
-                                "name": "request",
-                                "id": "aa-dd-cc",
-                                "request": "//some.namespace/another-request"
-                        },
-                        {
-                                "name": "event",
+                "elements": {
+                        "request": [
+                                {
+                                        "id": "aa-bb-cc",
+                                        "request": "//some.namespace/execute-this",
+                                        "foo": "bar",
+                                        "name-of-node": {}
+                                },
+                                {
+                                        "id": "aa-dd-cc",
+                                        "request": "//some.namespace/another-request"
+                                }
+                        ],
+                        "event": {
                                 "id": "cc-bb-aa",
                                 "request": "//namespace.of.event/yapee"
                         }
-                ]
+                }
         }
 }
 ```
@@ -336,106 +335,39 @@ Rules are based on idea that there are Object and Array as a different types.
 
 ```javascript
 {
-        "name": "packet",
-        "attribute-list": {
-                "version": "1.1",
-                "id": "some-guid-of-this-packet-even-this-text-could-be-used!"
-        },
-        "node-list": [
-                {
-                        "name": "elements",
-                        "node-list": [
-                                {
-                                        "name": "request",
-                                        "attribute-list": {
-                                                "id": "aa-bb-cc",
-                                                "request": "//some.namespace/execute-this",
-                                                "foo": "bar"
-                                        },
-                                        "node-list": [
-                                                {
-                                                        "name": "name-of-node"
-                                                }
-                                        ]
-                                },
-                                {
-                                        "name": "request",
-                                        "attribute-list": {
-                                                "id": "aa-dd-cc",
-                                                "request": "//some.namespace/another-request"
-                                        }
-                                },
-                                {
-                                        "name": "event",
-                                        "attribute-list": {
-                                                "id": "cc-bb-aa",
-                                                "request": "//namespace.of.event/yapee"
-                                        }
-                                }
-                        ]
-                }
-        ]
-}
-```
-
-## Example Snapshots
-
-**Input**
-
-```javascript
-{
-        "type": "packet",
-        "id": "1",
-        "version": "1.1",
-        "origin": "//my-application",
-        "elements": [
-                {
-                        "type": "request",
-                        "id": "2",
-                        "request": "//execute.this.action/in-here"
-                }
-        ]
-}
-```
-
-**Output**
-
-```javascript
-{
-	"type": "packet",
-	"id": "acf6a874-62b9-7ef6-fa9e-e2d1-5033ae8aca83",
-	"reference": "1",
-	"version": "1.1",
-	"origin": "http:\/\/127.0.0.1:80\/",
-	"elements": [
-		{
-			"type": "error",
-			"id": "a3fc7dbc-419f-7150-944e-b2a7-219b9bd6d93f",
-			"reference": "2",
-			"code": 100,
-			"message": "Unhandled request [\/\/execute.this.action\/in-here (Edde\\Common\\Protocol\\Request\\Request)].",
-			"exception": "Edde\\Api\\Protocol\\Request\\UnhandledRequestException"
-		}
-	],
-	"references": [
-		{
-			"type": "packet",
-			"id": "1",
-			"version": "1.1",
-			"origin": "\/\/my-application",
-			"elements": [
-				{
-					"type": "request",
-					"id": "2",
-					"request": "\/\/execute.this.action\/in-here"
+	"packet": {
+		"id": "c1c8ed29-2b53-4b85-98b9-003c-a798c767775f",
+		"version": "1.1",
+		"origin": "http:\/\/127.0.0.1:80\/",
+		"reference": "some-guid-of-this-packet-even-this-text-could-be-used!",
+		"references": {
+			"id": "51a95358-791c-d71c-70d4-1ec4-be04ba1bfa36",
+			"packet": {
+				"id": "some-guid-of-this-packet-even-this-text-could-be-used!",
+				"version": "1.1",
+				"elements": {
+					"id": "23df60b6-c552-cf43-12a6-2c0b-479298f10a07",
+					"request": {
+						"id": "aa-bb-cc",
+						"request": "\/\/some.namespace\/execute-this"
+					}
 				}
-			]
+			},
+			"request": {
+				"id": "aa-bb-cc",
+				"request": "\/\/some.namespace\/execute-this"
+			}
 		},
-		{
-			"type": "request",
-			"id": "2",
-			"request": "\/\/execute.this.action\/in-here"
+		"elements": {
+			"id": "6aa0bc8f-2bd3-be0b-9b5b-7f0f-6730d0cfc2ff",
+			"error": {
+				"code": 100,
+				"message": "Unhandled request [\/\/some.namespace\/execute-this].",
+				"id": "af0a0311-07de-76a1-1e78-89a8-e956d5976e29",
+				"exception": "Edde\\Api\\Protocol\\Request\\UnhandledRequestException",
+				"reference": "aa-bb-cc"
+			}
 		}
-	]
+	}
 }
 ```
