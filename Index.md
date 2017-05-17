@@ -1,1 +1,0 @@
-* [The Protocol Specification](the-protocol-specification)
