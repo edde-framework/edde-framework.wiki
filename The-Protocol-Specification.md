@@ -307,7 +307,7 @@ Rules are based on idea that there are Object and Array as a different types.
 ```javascript
 {
         "packet": {
-                "version": "1.0",
+                "version": "1.1",
                 "id": "some-guid-of-this-packet-even-this-text-could-be-used!",
                 "elements": [
                         {
@@ -338,7 +338,7 @@ Rules are based on idea that there are Object and Array as a different types.
 {
         "name": "packet",
         "attribute-list": {
-                "version": "1.0",
+                "version": "1.1",
                 "id": "some-guid-of-this-packet-even-this-text-could-be-used!"
         },
         "node-list": [
@@ -386,7 +386,7 @@ Rules are based on idea that there are Object and Array as a different types.
 {
         "type": "packet",
         "id": "1",
-        "version": "1.0",
+        "version": "1.1",
         "origin": "//my-application",
         "elements": [
                 {
@@ -405,7 +405,7 @@ Rules are based on idea that there are Object and Array as a different types.
 	"type": "packet",
 	"id": "acf6a874-62b9-7ef6-fa9e-e2d1-5033ae8aca83",
 	"reference": "1",
-	"version": "1.0",
+	"version": "1.1",
 	"origin": "http:\/\/127.0.0.1:80\/",
 	"elements": [
 		{
@@ -421,7 +421,7 @@ Rules are based on idea that there are Object and Array as a different types.
 		{
 			"type": "packet",
 			"id": "1",
-			"version": "1.0",
+			"version": "1.1",
 			"origin": "\/\/my-application",
 			"elements": [
 				{
