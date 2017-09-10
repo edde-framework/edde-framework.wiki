@@ -1,9 +1,20 @@
-v1.1 (still work in progress)
+v1.2 (WIP)
 
 ## Changelog
 
+### 1.0
+
 * Initial release v1.0
+
+### 1.1
+
 * Added general data structure (Node) and referential implementation in JSON and XML
+
+### 1.2
+
+* Polished missing specifications
+* Added specification for Node (data structure) and an Application Node
+* Added specification for marking an element as a job (similar to async; for example mark Message as a job)
 
 ## Typography used
 
